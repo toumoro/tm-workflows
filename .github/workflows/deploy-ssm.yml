@@ -21,7 +21,8 @@ jobs:
     runs-on: ubuntu-26.04
     environment: ${{ inputs.environment }}
     container:
-      image: ghcr.io/toumoro/tm-ansible:latest
+      # TM_ANSIBLE_IMAGE_TAG=python38 : Ansible 12, pour les serveurs limités à Python 3.8.
+      image: ghcr.io/toumoro/tm-ansible:${{ vars.TM_ANSIBLE_IMAGE_TAG || 'latest' }}
     permissions:
       id-token: write
       contents: read
