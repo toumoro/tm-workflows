@@ -23,6 +23,8 @@ Appel : `templates/continuous-delivery.yml` (push sur `prod`, `staging` ou `migr
 
 Variables GitHub transmises aux playbooks : `AWS_SSM_BUCKET`, `TM_INSTANCE_ID`, `SERVER_USERNAME`, `PROJECT_CLIENT`, `TM_TYPO3_CONTAINER`, `DOCKER_PULL_POLICY`, `DOCKER_BUILD_POLICY`, `ANSIBLE_VERBOSITY`, `ANSIBLE_PYTHON_INTERPRETER` (défaut `auto_silent`), `aws-region` (défaut `ca-central-1`).
 
+Image : la variable de **dépôt** (ou d'organisation) `TM_ANSIBLE_IMAGE_TAG` choisit l'étiquette de l'image `tm-ansible` (défaut `latest`). `python38` : Ansible 12, pour un projet dont les serveurs n'ont que Python 3.8.
+
 ## Export de base : `copy-database.yml`
 
 | Job | Rôle |
@@ -47,6 +49,7 @@ Appel : `templates/database-export.yml` (lun-ven à 9h UTC, et manuel).
 | `TM_TMDT_BUCKET_NAME`, `TM_TMDT_PROJECT_NAME` | Destination S3 |
 | `AWS_REGION` | Défaut `ca-central-1` |
 | `ANSIBLE_VERBOSITY`, `ANSIBLE_PYTHON_INTERPRETER` | Options Ansible |
+| `TM_ANSIBLE_IMAGE_TAG` | Étiquette de l'image `tm-ansible` (défaut `latest`). `python38` : Ansible 12, pour un projet dont les serveurs n'ont que Python 3.8. Variable de **dépôt** (ou d'organisation) |
 | `TM_ANONYMIZE` | `true` active `Anonymize`. Variable de **dépôt** (ou d'organisation), pas d'environnement |
 | `TM_DUMP_INCLUDE_TABLES` | Tables exclues du dump `partial` à y remettre, séparées par des virgules. Ex. `sys_file_storage` pour un projet sous DDEV : sans elle, les fichiers des storages autres que 1 sont orphelins. Concerne aussi `latest.sql` : un `tmdt pulldb` remplace alors les storages locaux par ceux de la prod. Seulement pour des storages `Local` ; avec un storage S3 (ex. add-on `ddev-toumoro-rustfs`), valider d'abord. L'anonymisation vide la `configuration` des storages non `Local` |
 
